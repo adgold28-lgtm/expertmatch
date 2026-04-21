@@ -8,7 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -49,82 +49,193 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* ────────────────────────────────────────────────
+     BudgetBasket core palette
+     All OKLCH — perceptually uniform, easy to adjust.
+     To shift the entire brand hue, change the hue
+     angle (last value) consistently across a group.
+     ──────────────────────────────────────────────── */
+
+  /* Surfaces — warm cream tinted toward hue 85 (amber-adjacent) */
+  --bb-cream:        oklch(0.977 0.011 85);  /* page background */
+  --bb-cream-dark:   oklch(0.945 0.013 82);  /* section backgrounds, card headers */
+  --bb-cream-border: oklch(0.875 0.018 78);  /* borders, dividers */
+  /* NOTE: --bb-receipt is slightly lighter/cooler than --bb-cream.
+     Use --bb-receipt for the "paper" of receipt strips and cards
+     (the content surface). Use --bb-cream for the page background.
+     The ~0.02 lightness delta is subtle but creates a clear surface
+     hierarchy when receipt cards sit on the cream background. */
+  --bb-receipt:      oklch(0.996 0.004 80);  /* receipt card surface (near-white, cool-neutral) */
+
+  /* Ink */
+  --bb-ink:          oklch(0.145 0.012 58);  /* primary text */
+  --bb-warm-gray:    oklch(0.54 0.02 75);    /* secondary text */
+  --bb-warm-muted:   oklch(0.72 0.018 78);   /* tertiary text, placeholders */
+
+  /* Forest green — primary brand + CTA */
+  --bb-forest:        oklch(0.315 0.087 147);  /* primary CTA, brand */
+  --bb-forest-hover:  oklch(0.265 0.072 147);  /* hover state */
+  --bb-forest-light:  oklch(0.935 0.038 145);  /* light tint for badges */
+
+  /* Forest-on-dark variants — used inside the green results header */
+  --bb-forest-border:    oklch(0.45 0.06 147);  /* nav divider */
+  --bb-forest-muted:     oklch(0.55 0.05 145);  /* label text on green bg */
+  --bb-forest-link:      oklch(0.65 0.05 145);  /* "New plan" link */
+  --bb-forest-progress:  oklch(0.25 0.06 147);  /* progress bar track */
+  --bb-forest-protein:   oklch(0.78 0.09 145);  /* protein stat color */
+  --bb-forest-on-dark:   oklch(0.78 0.04 145);  /* subtext on forest bg (e.g. CTA section) */
+
+  /* Amber gold — prices, highlights, money */
+  --bb-amber:            oklch(0.62 0.13 72);   /* price text */
+  --bb-amber-light:      oklch(0.94 0.05 84);   /* amber tint bg */
+  --bb-amber-border:     oklch(0.82 0.07 78);   /* amber badge border */
+  --bb-amber-demo-border: oklch(0.78 0.08 72);  /* demo banner border */
+  --bb-amber-text:       oklch(0.38 0.1 68);    /* heading text in amber context */
+  --bb-amber-text-muted: oklch(0.48 0.08 68);   /* body text in amber context */
+  --bb-amber-code-bg:    oklch(0.88 0.06 80);   /* code element bg in demo banner */
+
+  /* Error / terracotta — allergies, errors, no-match */
+  --bb-error:              oklch(0.55 0.12 28);  /* active allergy pill bg */
+  --bb-error-border:       oklch(0.7 0.15 27);   /* error message border */
+  --bb-error-bg:           oklch(0.97 0.02 27);  /* error message background */
+  --bb-error-text:         oklch(0.45 0.15 27);  /* error message text */
+  --bb-error-hover:        oklch(0.45 0.1 28);   /* allergy pill hover text */
+  --bb-error-border-hover: oklch(0.7 0.08 28);   /* allergy pill hover border */
+  --bb-no-match:           oklch(0.52 0.12 28);  /* "no confident match" text */
+
+  /* Warning / orange — plan warnings */
+  --bb-warning:        oklch(0.62 0.12 45);  /* warning icon */
+  --bb-warning-border: oklch(0.75 0.1 45);   /* warning border */
+  --bb-warning-bg:     oklch(0.97 0.02 55);  /* warning background */
+  --bb-warning-text:   oklch(0.42 0.1 45);   /* warning text */
+
+  /* Structural */
+  --bb-row-border:     oklch(0.94 0.01 80);  /* grocery list row dividers (lighter than --bb-cream-border) */
+  --bb-badge-border:   oklch(0.78 0.06 145); /* forest badge border on landing */
+
+  /* ────────────────────────────────────────────────
+     shadcn/Base UI tokens — mapped to warm palette
+     ──────────────────────────────────────────────── */
+  --background:              oklch(0.977 0.011 85);
+  --foreground:              oklch(0.145 0.012 58);
+  --card:                    oklch(0.996 0.004 80);
+  --card-foreground:         oklch(0.145 0.012 58);
+  --popover:                 oklch(0.996 0.004 80);
+  --popover-foreground:      oklch(0.145 0.012 58);
+  --primary:                 oklch(0.315 0.087 147);
+  --primary-foreground:      oklch(0.977 0.011 85);
+  --secondary:               oklch(0.945 0.013 82);
+  --secondary-foreground:    oklch(0.145 0.012 58);
+  --muted:                   oklch(0.945 0.013 82);
+  --muted-foreground:        oklch(0.54 0.02 75);
+  --accent:                  oklch(0.94 0.05 84);
+  --accent-foreground:       oklch(0.315 0.087 147);
+  --destructive:             oklch(0.577 0.245 27.325);
+  --border:                  oklch(0.875 0.018 78);
+  --input:                   oklch(0.875 0.018 78);
+  --ring:                    oklch(0.315 0.087 147);
+  --chart-1:                 oklch(0.315 0.087 147);
+  --chart-2:                 oklch(0.62 0.13 72);
+  --chart-3:                 oklch(0.55 0.12 28);
+  --chart-4:                 oklch(0.45 0.08 145);
+  --chart-5:                 oklch(0.62 0.018 75);
+  --radius: 0.5rem;
+  --sidebar:                    oklch(0.945 0.013 82);
+  --sidebar-foreground:         oklch(0.145 0.012 58);
+  --sidebar-primary:            oklch(0.315 0.087 147);
+  --sidebar-primary-foreground: oklch(0.977 0.011 85);
+  --sidebar-accent:             oklch(0.94 0.05 84);
+  --sidebar-accent-foreground:  oklch(0.315 0.087 147);
+  --sidebar-border:             oklch(0.875 0.018 78);
+  --sidebar-ring:               oklch(0.315 0.087 147);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
+/* Dark mode vars are intentionally omitted — no theme toggle exists yet.
+   Uncomment and wire to next-themes when dark mode is implemented. */
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--bb-cream);
+    color: var(--bb-ink);
   }
   html {
     @apply font-sans;
+  }
+}
+
+@layer utilities {
+  /* Display font — geometric slab for headings */
+  .font-display {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+
+  /* Receipt font — purposeful monospace for prices, labels, receipt strips */
+  .font-receipt {
+    font-family: var(--font-mono), 'Courier New', monospace;
+  }
+
+  /* ── Slide-up entrance animations ── */
+  .animate-rise {
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-rise-delay-1 {
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+  .animate-rise-delay-2 {
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+  .animate-rise-delay-3 {
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+  }
+  .animate-rise-delay-4 {
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Underline slide-in for nav links */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.22s ease;
+  }
+  .link-underline:hover::after {
+    width: 100%;
+  }
+
+  /* Shimmer for loading skeletons */
+  @keyframes shimmer {
+    from { background-position: 200% center; }
+    to   { background-position: -200% center; }
+  }
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--bb-cream-dark) 25%,
+      var(--bb-cream) 50%,
+      var(--bb-cream-dark) 75%
+    );
+    background-size: 200% auto;
+    animation: shimmer 1.8s linear infinite;
   }
 }
